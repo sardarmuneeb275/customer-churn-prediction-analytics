@@ -38,17 +38,23 @@ open dashboard/dashboard.html   # Plotly BI dashboard (self-contained)
 ## Project structure
 
 ```
-data/        raw, processed and scored datasets + SQLite database (churn.db)
+data/        raw, processed and scored datasets (+ churn.db, generated — see note)
 src/         churn_project.py (pipeline), predict.py (prediction interface)
 notebooks/   customer_churn_analysis.ipynb
-models/      best_churn_model.joblib (calibrated), model_metadata.json
-outputs/     charts, confusion matrices, ROC curves, SHAP, CSV tables, run_summary.json
+models/      model_metadata.json (+ best_churn_model.joblib, generated — see note)
+outputs/     CSV tables, run_summary.json (+ PNG charts, generated — see note)
 dashboard/   dashboard.html (Plotly)
-reports/     eda_report.md, final_business_report.pdf
+reports/     eda_report.md (+ final_business_report.pdf, generated — see note)
 sql/         queries.sql (executed against data/churn.db; results in outputs/sql_*.csv)
 app.py       Streamlit prediction UI
 docs/        PROJECT_DOCUMENTATION.md (full project documentation)
 ```
+
+> **Note on generated files:** the SQLite database (`data/churn.db`), the
+> trained model (`models/best_churn_model.joblib`), the PNG charts in
+> `outputs/` and the PDF report (`reports/final_business_report.pdf`) are
+> deliberately not committed to this repository. Running
+> `python src/churn_project.py` regenerates all of them.
 
 ## Method notes
 
