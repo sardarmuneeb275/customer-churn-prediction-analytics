@@ -1,0 +1,217 @@
+{
+  "dataset_source": "IBM Telco Customer Churn (public sample), https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+  "audit": {
+    "rows_in": 7043,
+    "duplicates": 0,
+    "missing_before": {},
+    "total_charges_missing": 11,
+    "rows_out": 7043,
+    "missing_after": 0,
+    "monthly_charges_iqr_outliers": 0
+  },
+  "eda": {
+    "customers": 7043,
+    "churned": 1869,
+    "churn_rate_pct": 26.54,
+    "median_tenure_churned": 10.0,
+    "median_tenure_retained": 38.0,
+    "mean_monthly_churned": 74.44,
+    "mean_monthly_retained": 61.27,
+    "churn_by_Contract": [
+      {
+        "Contract": "Month-to-month",
+        "customers": 3875,
+        "churned": 1655,
+        "churn_rate_pct": 42.71
+      },
+      {
+        "Contract": "One year",
+        "customers": 1473,
+        "churned": 166,
+        "churn_rate_pct": 11.27
+      },
+      {
+        "Contract": "Two year",
+        "customers": 1695,
+        "churned": 48,
+        "churn_rate_pct": 2.83
+      }
+    ],
+    "churn_by_PaymentMethod": [
+      {
+        "PaymentMethod": "Bank transfer (automatic)",
+        "customers": 1544,
+        "churned": 258,
+        "churn_rate_pct": 16.71
+      },
+      {
+        "PaymentMethod": "Credit card (automatic)",
+        "customers": 1522,
+        "churned": 232,
+        "churn_rate_pct": 15.24
+      },
+      {
+        "PaymentMethod": "Electronic check",
+        "customers": 2365,
+        "churned": 1071,
+        "churn_rate_pct": 45.29
+      },
+      {
+        "PaymentMethod": "Mailed check",
+        "customers": 1612,
+        "churned": 308,
+        "churn_rate_pct": 19.11
+      }
+    ],
+    "churn_by_InternetService": [
+      {
+        "InternetService": "DSL",
+        "customers": 2421,
+        "churned": 459,
+        "churn_rate_pct": 18.96
+      },
+      {
+        "InternetService": "Fiber optic",
+        "customers": 3096,
+        "churned": 1297,
+        "churn_rate_pct": 41.89
+      },
+      {
+        "InternetService": "No",
+        "customers": 1526,
+        "churned": 113,
+        "churn_rate_pct": 7.4
+      }
+    ],
+    "churn_by_tenure_group": [
+      {
+        "tenure_group": "0-12m",
+        "customers": 2186,
+        "churned": 1037,
+        "churn_rate_pct": 47.44
+      },
+      {
+        "tenure_group": "13-24m",
+        "customers": 1024,
+        "churned": 294,
+        "churn_rate_pct": 28.71
+      },
+      {
+        "tenure_group": "25-48m",
+        "customers": 1594,
+        "churned": 325,
+        "churn_rate_pct": 20.39
+      },
+      {
+        "tenure_group": "49m+",
+        "customers": 2239,
+        "churned": 213,
+        "churn_rate_pct": 9.51
+      }
+    ],
+    "churn_by_TechSupport": [
+      {
+        "TechSupport": "No",
+        "customers": 3473,
+        "churned": 1446,
+        "churn_rate_pct": 41.64
+      },
+      {
+        "TechSupport": "No internet service",
+        "customers": 1526,
+        "churned": 113,
+        "churn_rate_pct": 7.4
+      },
+      {
+        "TechSupport": "Yes",
+        "customers": 2044,
+        "churned": 310,
+        "churn_rate_pct": 15.17
+      }
+    ]
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "best_params": "{\"C\": \"10\"}",
+      "accuracy": 0.7395,
+      "precision": 0.506,
+      "recall": 0.7888,
+      "f1": 0.6165,
+      "roc_auc": 0.8416
+    },
+    {
+      "model": "Random Forest",
+      "best_params": "{\"n_estimators\": \"500\", \"min_samples_leaf\": \"5\", \"max_depth\": \"None\"}",
+      "accuracy": 0.7743,
+      "precision": 0.5588,
+      "recall": 0.7112,
+      "f1": 0.6259,
+      "roc_auc": 0.8394
+    },
+    {
+      "model": "Decision Tree",
+      "best_params": "{\"min_samples_leaf\": \"25\", \"max_depth\": \"5\"}",
+      "accuracy": 0.7573,
+      "precision": 0.5303,
+      "recall": 0.7487,
+      "f1": 0.6208,
+      "roc_auc": 0.8331
+    }
+  ],
+  "best_model": "Logistic Regression",
+  "top_features": [
+    {
+      "feature": "num__MonthlyCharges",
+      "importance": 1.8042674468222974,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "num__tenure",
+      "importance": 0.9431351797099741,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "cat__InternetService_Fiber optic",
+      "importance": 0.6388620495679268,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "num__services_count",
+      "importance": 0.5856841136133926,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "cat__InternetService_DSL",
+      "importance": 0.47983778623318774,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "num__is_month_to_month",
+      "importance": 0.44928167737118224,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "cat__Contract_Two year",
+      "importance": 0.20350033465893355,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "cat__MultipleLines_Yes",
+      "importance": 0.17421499855791808,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "num__TotalCharges",
+      "importance": 0.17350617360151604,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    },
+    {
+      "feature": "cat__StreamingMovies_Yes",
+      "importance": 0.17208766970588718,
+      "method": "SHAP (LinearExplainer, mean |SHAP| on 500 test rows)"
+    }
+  ],
+  "high_risk_customers": 528,
+  "monthly_revenue_at_risk_high": 44265.6
+}

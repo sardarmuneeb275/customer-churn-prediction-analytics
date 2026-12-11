@@ -1,0 +1,14 @@
+{
+  "churn_probability": 0.7527,
+  "risk_band": "High",
+  "main_factors": [
+    "Month-to-month contract (no term commitment)",
+    "Short tenure (2 months) \u2014 churn concentrates in year one",
+    "No tech support / online security add-on",
+    "Electronic-check payment (highest-churn payment method)",
+    "High monthly charges ($95.00)",
+    "Fibre-optic service (higher price point in this dataset)"
+  ],
+  "suggested_retention_action": "Priority retention outreach within 7 days: offer a 12-month price-lock or security/support bundle; log the offer and outcome for uplift measurement.",
+  "note": "Factors are model associations, not proven causes of churn."
+}

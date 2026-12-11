@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

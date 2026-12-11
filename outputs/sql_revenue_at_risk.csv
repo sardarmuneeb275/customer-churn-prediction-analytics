@@ -1,0 +1,4 @@
+risk_band,customers,monthly_revenue,expected_revenue_at_risk
+High,528,44265.6,33761.12
+Low,4383,250900.55,27268.46
+Medium,2132,160950.45,78806.57
