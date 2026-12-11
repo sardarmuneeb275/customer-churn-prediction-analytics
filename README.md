@@ -1,5 +1,9 @@
 # Customer Churn Prediction & AI-Powered Customer Analytics System
 
+🌐 **Live portfolio:** https://muse.ai/s/portfolio-website-xif6xy3xcxhmtxce/qFpAlzienZbPn99yhB5IMnpPrR8bv2w8owqfw8RfVuk
+👤 **Author:** Muhammad Muneeb ul Hassan · [GitHub](https://github.com/sardarmuneeb275) · [LinkedIn](https://www.linkedin.com/in/muneeb-ul-hassan-22845027b/)
+📊 **Power BI dashboard pack:** see [`powerbi/`](powerbi/README.md) — prepared dataset, DAX measures, Power Query script, theme and layout guide.
+
 End-to-end data science project on the **IBM Telco Customer Churn** public sample
 dataset (7,043 customers, downloaded at runtime from IBM's GitHub; a clearly
 labelled synthetic fallback is built in if the source is unreachable).

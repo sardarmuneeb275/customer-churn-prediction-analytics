@@ -1,0 +1,74 @@
+-- ============================================================
+-- Customer Churn Analytics — DAX measures
+-- Table name assumed: customer_churn_powerbi
+-- Paste each measure via Modeling > New measure
+-- ============================================================
+
+Total Customers =
+COUNTROWS ( customer_churn_powerbi )
+
+Churned Customers =
+SUM ( customer_churn_powerbi[Churn Flag] )
+
+Retained Customers =
+SUM ( customer_churn_powerbi[Retained Flag] )
+
+Churn Rate % =
+DIVIDE ( [Churned Customers], [Total Customers], 0 )
+
+Retention Rate % =
+1 - [Churn Rate %]
+
+High Risk Customers =
+CALCULATE (
+    [Total Customers],
+    customer_churn_powerbi[Risk Band] = "High"
+)
+
+Medium Risk Customers =
+CALCULATE (
+    [Total Customers],
+    customer_churn_powerbi[Risk Band] = "Medium"
+)
+
+Low Risk Customers =
+CALCULATE (
+    [Total Customers],
+    customer_churn_powerbi[Risk Band] = "Low"
+)
+
+Monthly Revenue =
+SUM ( customer_churn_powerbi[Monthly Charges] )
+
+Revenue at Risk (High Risk) =
+CALCULATE (
+    [Monthly Revenue],
+    customer_churn_powerbi[Risk Band] = "High"
+)
+
+Expected Revenue at Risk =
+SUM ( customer_churn_powerbi[Expected Revenue at Risk] )
+
+Avg Monthly Charges =
+AVERAGE ( customer_churn_powerbi[Monthly Charges] )
+
+Avg Tenure (Months) =
+AVERAGE ( customer_churn_powerbi[Tenure (months)] )
+
+Avg Churn Probability =
+AVERAGE ( customer_churn_powerbi[Churn Probability] )
+
+Churn Rate - Month to Month =
+CALCULATE (
+    [Churn Rate %],
+    customer_churn_powerbi[Contract] = "Month-to-month"
+)
+
+Churn Rate - Two Year =
+CALCULATE (
+    [Churn Rate %],
+    customer_churn_powerbi[Contract] = "Two year"
+)
+
+Revenue at Risk % =
+DIVIDE ( [Revenue at Risk (High Risk)], [Monthly Revenue], 0 )
